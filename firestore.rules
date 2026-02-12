@@ -1,0 +1,15 @@
+rules_version = '2';
+
+service cloud.firestore {
+  match /databases/{database}/documents {
+    // Allow read access to bookings for checking availability
+    match /bookings/{bookingId} {
+      allow read: if true;
+      allow create: if request.resource.data.keys().hasAll([
+        'boatId', 'boatName', 'startDate', 'endDate',
+        'customerName', 'customerEmail', 'customerPhone'
+      ]);
+      allow update, delete: if false;
+    }
+  }
+}
